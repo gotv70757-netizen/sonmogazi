@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CN Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="menu">
+      <button class="play-btn">PLAY</button>
+    </div>
+
+    <div id="prompt" class="hidden" style="display:none">
+      <div class="prompt-content">
+        <h2>인생을 거시겠습니까?</h2>
+        <div class="choices">
+          <button class="choice-btn yes">YES</button>
+          <button class="choice-btn yes">YES</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="game" class="hidden">
+    </main>
+
+    <script>
+      const playBtn = document.querySelector('.play-btn');
+      const promptEl = document.getElementById('prompt');
+      const menuEl = document.getElementById('menu');
+      const gameEl = document.getElementById('game');
+      playBtn.addEventListener('click', () => {
+        promptEl.classList.remove('hidden');
+        promptEl.style.display = 'flex';
+      });
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.location.href = 'main.html';
+        });
+      });
+    </script>
+  </body>
+ </html>

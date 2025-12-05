@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Main Menu</title>
+    <link rel="stylesheet" href="main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="start-banner" class="banner">
+      <div class="banner-text">구렁텅이의 오신걸 환영합니다.</div>
+    </div>
+
+    <div id="floor" class="floor">
+      <div class="dealer standing" id="dealer"></div>
+      <button class="table" id="table1" aria-label="table-1"></button>
+      <button class="table" id="table2" aria-label="table-2"></button>
+      <button class="slot" id="slot1" aria-label="slot-1"></button>
+    </div>
+
+    <div id="view" class="view hidden">
+      <div class="view-inner">
+        <div class="view-table hidden" id="table-view">
+          <div class="table-top"></div>
+          <div class="dealer seated" id="dealer-seated"></div>
+        </div>
+        <div class="view-slot hidden" id="slot-view">
+          <div class="slot-front"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const banner = document.getElementById('start-banner');
+      const floor = document.getElementById('floor');
+      const view = document.getElementById('view');
+      const tableView = document.getElementById('table-view');
+      const slotView = document.getElementById('slot-view');
+      const dealerStanding = document.getElementById('dealer');
+      const dealerSeated = document.getElementById('dealer-seated');
+
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3000);
+
+      function goTable() {
+        floor.classList.add('hidden');
+        view.classList.remove('hidden');
+        tableView.classList.remove('hidden');
+        slotView.classList.add('hidden');
+        dealerStanding.classList.add('hidden');
+        dealerSeated.classList.remove('hidden');
+      }
+
+      function goSlot() {
+        floor.classList.add('hidden');
+        view.classList.remove('hidden');
+        slotView.classList.remove('hidden');
+        tableView.classList.add('hidden');
+        dealerStanding.classList.remove('hidden');
+        dealerSeated.classList.add('hidden');
+      }
+
+      document.getElementById('table1').addEventListener('click', goTable);
+      document.getElementById('table2').addEventListener('click', goTable);
+      document.getElementById('slot1').addEventListener('click', goSlot);
+    </script>
+  </body>
+ </html>
